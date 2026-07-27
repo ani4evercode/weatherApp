@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyPulse // Vibrant Weather</title>
+  <!-- Google Fonts: Space Grotesk for Headings, Plus Jakarta Sans for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<!-- Dynamic background state classes: weather-sunny, weather-rainy, weather-thunder, weather-night -->
+<body class="weather-sunny">
+
+  <div class="app-container">
+    
+    <!-- LEFT SIDEBAR: History & Favorites -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">❤️ Favorite Cities</h3>
+        <ul class="city-list" id="favorites-list">
+          <li class="city-item" data-city="Lagos"><span>Lagos</span><button class="remove-btn">&times;</button></li>
+          <li class="city-item" data-city="London"><span>London</span><button class="remove-btn">&times;</button></li>
+          <li class="city-item" data-city="Tokyo"><span>Tokyo</span><button class="remove-btn">&times;</button></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">⏱ Recent Searches</h3>
+        <ul class="city-list" id="history-list">
+          
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- TOP BAR: Search & Configuration -->
+      <header class="top-bar">
+        <div class="date-time-container">
+          <span id="current-date" class="current-date"></span>
+          <span id="current-time" class="current-time"></span>
+        </div>
+
+        <div class="search-wrapper">
+          <form id="search-form" class="search-form" onsubmit="event.preventDefault();">
+            <input type="text" id="search-input" placeholder="Search city..." autocomplete="off">
+            <button type="submit" id="search-btn" class="btn-primary">Search</button>
+          </form>
+          <button id="location-btn" class="btn-location" title="Use My Location">📍</button>
+        </div>
+
+        <div class="toggle-container">
+          <button id="unit-toggle" class="btn-toggle" data-unit="C">°C</button>
+        </div>
+      </header>
+
+      <!-- ERROR STATE (Hidden by default, add class 'show') -->
+      <div id="error-message" class="error-banner">
+      </div>
+
+      <!-- LOADING STATE (Hidden by default, add class 'show') -->
+      <div id="loading-state" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Fetching forecast...</p>
+      </div>
+
+      <!-- WEATHER DASHBOARD CONTENT -->
+      <div id="weather-dashboard" class="dashboard-grid">
+        
+        <!-- HERO CARD: Main Temperature & Condition -->
+        <section class="card hero-card">
+          <div class="hero-header">
+            <h1 id="city-name" class="city-display">Lagos </h1>
+            <button id="toggle-favorite-btn" class="fav-heart">❤️</button>
+            <div class="weather-badge">Clear Sky</div>
+          </div>
+          <div class="hero-body">
+            <div class="temp-main-wrapper">
+              <span id="main-temp" class="temp-large">..°C</span>
+            </div>
+            <div class="weather-illustration">
+              <!-- Inline big icon placeholder or emoji -->
+              <span class="giant-emoji">☀️</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- DETAILS GRID: Metrics & Advanced Indices -->
+        <section class="metrics-grid">
+          <div class="card metric-card">
+            <span class="metric-icon">🌡️</span>
+            <div class="metric-info">
+              <span class="metric-label">Feels Like</span>
+              <span id="feels-like" class="metric-value">34°C</span>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <span class="metric-icon">💧</span>
+            <div class="metric-info">
+              <span class="metric-label">Humidity</span>
+              <span id="humidity" class="metric-value">65%</span>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <span class="metric-icon">💨</span>
+            <div class="metric-info">
+              <span class="metric-label">Wind Speed</span>
+              <span id="wind-speed" class="metric-value">12 km/h</span>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <span class="metric-icon">👀</span>
+            <div class="metric-info">
+              <span class="metric-label">Visibility</span>
+              <span id="visibility" class="metric-value">10 km</span>
+            </div>
+          </div>
+
+          <!-- Sunrise & Sunset -->
+          <div class="card metric-card span-2">
+            <div class="sun-metric">
+              <div>🌅 <span class="metric-label">Sunrise</span> <strong id="sunrise-time">6:12 AM</strong></div>
+              <div class="sun-divider"></div>
+              <div>🌇 <span class="metric-label">Sunset</span> <strong id="sunset-time">6:48 PM</strong></div>
+            </div>
+          </div>
+
+          <!-- AQI Card -->
+          <div class="card metric-card status-good">
+            <span class="metric-icon">🍃</span>
+            <div class="metric-info">
+              <span class="metric-label">AQI Index</span>
+              <span id="aqi-value" class="metric-value">42</span>
+              <span id="aqi-status" class="status-badge">Good</span>
+            </div>
+          </div>
+
+          <!-- UV Card -->
+          <div class="card metric-card status-mod">
+            <span class="metric-icon">⚡</span>
+            <div class="metric-info">
+              <span class="metric-label">UV Index</span>
+              <span id="uv-value" class="metric-value">5</span>
+              <span id="uv-status" class="status-badge">Moderate</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- FORECAST SECTION -->
+        <section class="forecast-section"> <h2 class="section-title">📅 5-Day Forecast</h2> <div class="forecast-container" id="forecast-container"> <div class="forecast-card"> <span class="forecast-day">Mon</span> <span class="forecast-icon">☀️</span> <span class="forecast-temp">30°C</span> </div> <div class="forecast-card"> <span class="forecast-day">Tue</span> <span class="forecast-icon">🌧</span> <span class="forecast-temp">27°C</span> </div> <div class="forecast-card"> <span class="forecast-day">Wed</span> <span class="forecast-icon">☁️</span> <span class="forecast-temp">28°C</span> </div> <div class="forecast-card"> <span class="forecast-day">Thu</span> <span class="forecast-icon">🌤</span> <span class="forecast-temp">29°C</span> </div> <div class="forecast-card"> <span class="forecast-day">Fri</span> <span class="forecast-icon">⚡</span> <span class="forecast-temp">26°C</span> </div> </div> </section>
+
+      </div>
+    </main>
+  </div>
+  <script src="index.js">
+    
+  </script>
+</body>
+</html>
